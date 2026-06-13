@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cazador de Burbujas Virtual</title>
+  
+  <!-- MediaPipe dependencies -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+  <!-- Google Fonts for UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  
+  <!-- UI Layer -->
+  <div class="hud" id="hud" style="display: none;">
+    <!-- Top Bar for Score and Time -->
+    <div class="stats-container">
+      <div class="stat-box" id="timeBox">
+        <span class="stat-label">TIEMPO</span>
+        <span id="timeValue" class="stat-value">60</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">PUNTOS</span>
+        <span id="scoreValue" class="stat-value text-glow">0</span>
+      </div>
+      <div class="stat-box" id="livesBox" style="display: none;">
+        <span class="stat-label">VIDAS</span>
+        <span id="livesValue" class="stat-value" style="color: #ff3366;">♥♥♥</span>
+      </div>
+    </div>
+    
+    <!-- Target Color Alert for 'Color Exacto' mode -->
+    <div class="target-color-container" id="targetColorContainer" style="display: none;">
+      <span>OBJETIVO:</span>
+      <div class="target-color-blob" id="targetColorBlob"></div>
+    </div>
+  </div>
+
+  <!-- Start Menu -->
+  <div class="menu-overlay" id="startMenu">
+    <div class="menu-panel">
+      <h1 class="game-title">Cazador de<br>Burbujas</h1>
+      <p class="game-subtitle">¡Usa tus manos para explotar las burbujas antes de que acabe el tiempo!</p>
+      <div class="high-score-display">
+        Mejor Puntaje Clásico: <span id="menuHighScore">0</span>
+      </div>
+      
+      <div class="mode-buttons">
+        <button class="btn-primary" id="btnModeClassic">⏱️ MODO CLÁSICO</button>
+        <button class="btn-secondary" id="btnModeColor">🎨 COLOR EXACTO</button>
+        <button class="btn-secondary btn-danger" id="btnModeMines">💣 CAMPO DE MINAS</button>
+        <a href="../../index.html" class="btn-secondary" style="text-decoration: none; display: block; margin-top: 20px;">⬅️ VOLVER A LA GALERÍA</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Menu -->
+  <div class="menu-overlay" id="gameOverMenu" style="display: none;">
+    <div class="menu-panel">
+      <h1 class="game-title">¡Tiempo Terminado!</h1>
+      <p class="game-subtitle">Puntuación Final</p>
+      <div class="final-score" id="finalScore">0</div>
+      <div class="high-score-display" id="newRecordMsg" style="display: none; color: #00ff66;">
+        ¡NUEVO RÉCORD!
+      </div>
+      <div class="mode-buttons">
+        <button class="btn-primary" id="restartBtn">VOLVER A JUGAR</button>
+        <button class="btn-secondary" id="backToMenuBtn">VOLVER AL MENÚ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <p>Iniciando Cámara y MediaPipe...</p>
+  </div>
+
+  <!-- Video and Canvas Layer -->
+  <div class="game-container">
+    <video class="input_video" style="display: none;"></video>
+    <canvas class="output_canvas" width="1280" height="720"></canvas>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
